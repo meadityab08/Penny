@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Penny - Pocket Money Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Penny Login Screen -->
+<section id="loginSection">
+    <div class="login-container">
+        <h1>Welcome to Penny</h1>
+        <p>Sign in to access your personal expense tracker.</p>
+
+        <form id="loginForm">
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
+    </div>
+</section>
+
+    <header>
+        <h1>Penny.</h1>
+        <button id="logoutBtn" type="button">Logout</button>
+        <p>Your money, your control.</p>
+    </header>
+
+    <main>
+
+        <!-- Dashboard -->
+
+        <section class="dashboard">
+<div class="month-selector">
+    <label for="monthSelect">Viewing Month</label>
+    <input type="month" id="monthSelect">
+</div>
+            <p>AVAILABLE BALANCE</p>
+
+            <h2 id="balance">₹0.00</h2>
+
+            <div class="summary">
+                <div>
+                    <span>Monthly Allowance</span>
+                    <strong id="allowance">₹0</strong>
+                </div>
+
+                <div>
+                    <span>Total Spent</span>
+                    <strong id="spent">₹0</strong>
+                </div>
+            </div>
+
+           <button id="setAllowanceBtn">
+    Set Monthly Allowance
+</button>
+
+<div class="recurring-option">
+    <label>
+        <input type="checkbox" id="recurringAllowance">
+        Repeat this allowance every month
+    </label>
+
+    <p>Automatically carry your allowance into future months.</p>
+</div>
+        </section>
+
+
+        <!-- Add Expense -->
+
+        <section class="expense-section">
+
+            <h2>Add an Expense</h2>
+
+            <form id="expenseForm">
+
+                <label for="amount">Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label for="category">Category</label>
+
+                <select id="category" required>
+
+                    <option value="">Select a category</option>
+
+                    <optgroup label="Food & Beverages">
+                        <option>Cold Drinks</option>
+                        <option>Chocolate</option>
+                        <option>Chips</option>
+                        <option>Ice Cream</option>
+                        <option>Sweets</option>
+                        <option>Snacks</option>
+                        <option>Fast Food</option>
+                        <option>Other Food</option>
+                    </optgroup>
+
+                    <optgroup label="Transportation">
+                        <option>Bus</option>
+                        <option>Train</option>
+                        <option>Auto / Toto</option>
+                        <option>Cab</option>
+                        <option>Other Transport</option>
+                    </optgroup>
+
+                    <optgroup label="Other Expenses">
+                        <option>Entertainment</option>
+                        <option>Shopping</option>
+                        <option>Education</option>
+                        <option>Personal</option>
+                        <option>Miscellaneous</option>
+                    </optgroup>
+
+                </select>
+
+                <label for="description">
+                    Description (Optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="What did you buy?"
+                >
+
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+                <button type="submit" class="add-btn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Transaction History -->
+<!-- Spending Analytics -->
+
+<section class="analytics">
+
+    <h2>Spending Analytics</h2>
+
+    <div class="analytics-summary">
+        <p>Total Monthly Spending</p>
+        <h3 id="analyticsTotal">₹0.00</h3>
+    </div>
+
+    <div id="categoryBreakdown">
+        <p>No spending data available yet.</p>
+    </div>
+
+</section>
+<!-- Savings Goal Tracker -->
+
+<section class="savings-section">
+
+    <h2>My Savings Goal</h2>
+
+    <form id="savingsForm">
+
+        <label for="goalName">Goal Name</label>
+        <input
+            type="text"
+            id="goalName"
+            placeholder="e.g. New Smartphone"
+            required
+        >
+
+        <label for="goalTarget">Target Amount (₹)</label>
+        <input
+            type="number"
+            id="goalTarget"
+            placeholder="Enter target amount"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <label for="savedAmount">Amount Already Saved (₹)</label>
+        <input
+            type="number"
+            id="savedAmount"
+            placeholder="Enter saved amount"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <button type="submit" class="add-btn">
+            Save My Goal
+        </button>
+
+    </form>
+
+    <div id="savingsProgress" style="display: none;">
+
+        <h3 id="displayGoalName"></h3>
+
+        <p id="savingsDetails"></p>
+
+        <div class="category-bar">
+            <div
+                class="category-progress"
+                id="savingsProgressBar"
+            ></div>
+        </div>
+
+        <p id="savingsPercentage"></p>
+
+    </div>
+
+</section>
+        <section class="transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <div id="transactionList">
+                <p>No expenses recorded yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

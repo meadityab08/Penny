@@ -1,0 +1,571 @@
+
+/* =========================
+   PENNY - DESIGN SYSTEM
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #16A36A;
+    --primary-light: #E8F6EF;
+    --background: #F7F9F8;
+    --white: #FFFFFF;
+    --text: #202923;
+    --muted: #849087;
+    --border: #E9EEEA;
+}
+
+/* Basic Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 40px;
+}
+
+/* Header */
+
+header {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--primary);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Main Layout */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Dashboard Card */
+
+.dashboard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.025);
+}
+
+.dashboard p:first-child {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dashboard h2 {
+    color: var(--primary);
+    font-size: 42px;
+    font-weight: 700;
+    margin: 15px 0;
+    letter-spacing: -2px;
+}
+
+.dashboard p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Transactions Card */
+
+.transactions {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.transactions h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.transactions p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 22px 16px;
+    }
+
+    header {
+        margin-bottom: 28px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .dashboard {
+        padding: 25px;
+        border-radius: 16px;
+    }
+
+    .dashboard h2 {
+        font-size: 36px;
+    }
+
+    .transactions {
+        padding: 24px;
+        border-radius: 16px;
+    }
+}
+
+/* Expense Entry */
+
+.expense-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.expense-section h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+#expenseForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#expenseForm label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#expenseForm input,
+#expenseForm select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FAFCFA;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#expenseForm input:focus,
+#expenseForm select:focus {
+    border-color: var(--primary);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+#setAllowanceBtn,
+.add-btn {
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    margin-top: 15px;
+}
+
+.summary {
+    display: flex;
+    gap: 50px;
+    margin-top: 25px;
+}
+
+.summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.summary span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.summary strong {
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .expense-section {
+        padding: 24px;
+    }
+
+    .summary {
+        gap: 25px;
+    }
+}
+
+/* Transaction Design */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.transaction-item strong:last-child {
+    color: #D65B5B;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+/* Smart Allowance */
+
+.recurring-option {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--primary-light);
+    border-radius: 12px;
+}
+
+.recurring-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.recurring-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.recurring-option p {
+    margin: 8px 0 0 26px;
+    font-size: 12px;
+    color: var(--muted);
+}
+/* Smart Allowance */
+
+.recurring-option {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--primary-light);
+    border-radius: 12px;
+}
+
+.recurring-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.recurring-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.recurring-option p {
+    margin: 8px 0 0 26px;
+    font-size: 12px;
+    color: var(--muted);
+}
+/* Monthly History Selector */
+
+.month-selector {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.month-selector label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.month-selector input {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.month-selector input:focus {
+    border-color: var(--primary);
+}
+/* Expense Management Buttons */
+
+.transaction-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.transaction-actions button {
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    background: #F3F5F3;
+    color: var(--muted);
+}
+
+.transaction-actions .delete-btn {
+    color: #D65B5B;
+}
+
+.transaction-actions button:hover {
+    opacity: 0.75;
+}
+/* Spending Analytics */
+
+.analytics {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.analytics h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.analytics-summary {
+    padding: 20px;
+    background: #F5F8F5;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.analytics-summary p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.analytics-summary h3 {
+    font-size: 26px;
+}
+
+.category-item {
+    margin-bottom: 20px;
+}
+
+.category-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.category-info strong:last-child {
+    white-space: nowrap;
+}
+
+.category-bar {
+    width: 100%;
+    height: 9px;
+    background: #EDF0ED;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.category-progress {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .analytics {
+        padding: 24px;
+    }
+}
+/* Savings Goal Tracker */
+
+.savings-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.savings-section h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+#savingsForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#savingsForm label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#savingsForm input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FAFCFA;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#savingsForm input:focus {
+    border-color: var(--primary);
+}
+
+#savingsProgress {
+    margin-top: 30px;
+    padding: 20px;
+    background: #F5F8F5;
+    border-radius: 14px;
+}
+
+#displayGoalName {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+#savingsDetails,
+#savingsPercentage {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+#savingsProgressBar {
+    transition: width 0.3s ease;
+}
+
+/* Penny Login Screen */
+
+#loginSection {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f5f7f5;
+    position: fixed;
+inset: 0;
+width: 100%;
+z-index: 9999;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.login-container h1 {
+    margin-bottom: 10px;
+    color: #238b57;
+    text-align: center;
+}
+
+.login-container p {
+    color: #777;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#loginForm label {
+    font-weight: 600;
+    color: #333;
+}
+
+#loginForm input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#loginForm button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #238b57;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#loginMessage {
+    margin-top: 10px;
+    font-size: 14px;
+}
